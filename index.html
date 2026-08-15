@@ -1,0 +1,140 @@
+<!doctype html>
+<html lang="ja">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="theme-color" content="#241a13" />
+    <meta name="referrer" content="no-referrer" />
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'self'; img-src 'self' data:; media-src 'self'; style-src 'self'; script-src 'self'; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'; upgrade-insecure-requests"
+    />
+    <meta
+      name="description"
+      content="勇者や魔物の理不尽な申請を、異世界の役所職員として判子で裁く。iOSゲーム『異世界役所』の無料ブラウザ体験版。"
+    />
+    <meta property="og:title" content="異世界役所｜無料窓口体験" />
+    <meta property="og:description" content="5つの案件を決裁して、あなたの役所適性を判定。登録・課金なし。" />
+    <meta property="og:type" content="website" />
+    <meta property="og:image" content="assets/icon.png" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="icon" href="assets/icon.png" />
+    <link rel="stylesheet" href="styles.css" />
+    <title>異世界役所｜無料窓口体験</title>
+  </head>
+  <body>
+    <a class="skip-link" href="#demo">体験版へ移動</a>
+
+    <header class="topbar">
+      <span class="topbar__label" data-i18n="officialDemo">公式・無料体験版</span>
+      <button id="languageButton" class="language-button" type="button" aria-label="Switch to English">
+        EN
+      </button>
+    </header>
+
+    <main>
+      <section id="intro" class="hero" aria-labelledby="heroTitle">
+        <div class="hero__glow" aria-hidden="true"></div>
+        <img class="hero__logo" src="assets/title-logo.png" alt="異世界役所" />
+        <div class="hero__copy">
+          <p class="eyebrow" data-i18n="eyebrow">ようこそ、王国行政の最前線へ</p>
+          <h1 id="heroTitle" data-i18n="heroTitle">その申請、通しますか？</h1>
+          <p class="hero__lead" data-i18n="heroLead">
+            勇者、魔物、国王から届く理不尽な案件。あなたの判断ひとつで、世界の信頼と混乱が動きます。
+          </p>
+          <ul class="trust-list" aria-label="体験版の特徴">
+            <li data-i18n="trustOne">登録なし</li>
+            <li data-i18n="trustTwo">課金なし</li>
+            <li data-i18n="trustThree">約5分</li>
+          </ul>
+          <button id="startButton" class="primary-button" type="button">
+            <span data-i18n="start">窓口業務を始める</span>
+            <span aria-hidden="true">→</span>
+          </button>
+        </div>
+        <p class="hero__note" data-i18n="browserNote">この体験版はブラウザ内だけで動作します。Web向けに操作と演出を簡略化しており、製品版とは一部異なります。</p>
+      </section>
+
+      <section id="demo" class="demo" aria-labelledby="demoTitle" hidden>
+        <div class="demo__masthead">
+          <div>
+            <p class="eyebrow" data-i18n="deskLabel">王国役所・臨時窓口</p>
+            <h2 id="demoTitle" data-i18n="shiftTitle">本日の体験勤務</h2>
+          </div>
+          <p id="progressLabel" class="progress-label">案件 1 / 5</p>
+        </div>
+
+        <div class="progress-track" aria-hidden="true">
+          <span id="progressBar"></span>
+        </div>
+
+        <section class="stats" aria-label="王国の状況">
+          <div class="stat"><span data-i18n="peace">平和</span><strong id="stat-worldPeace">50</strong></div>
+          <div class="stat"><span data-i18n="hero">勇者</span><strong id="stat-heroTrust">50</strong></div>
+          <div class="stat"><span data-i18n="monster">魔物</span><strong id="stat-monsterTrust">50</strong></div>
+          <div class="stat"><span data-i18n="villager">村人</span><strong id="stat-villagerTrust">50</strong></div>
+          <div class="stat"><span data-i18n="treasury">財政</span><strong id="stat-treasury">50</strong></div>
+          <div class="stat"><span data-i18n="bureau">役所</span><strong id="stat-bureauTrust">50</strong></div>
+          <div class="stat stat--danger"><span data-i18n="chaos">混乱</span><strong id="stat-chaos">20</strong></div>
+        </section>
+
+        <article id="caseCard" class="case-card" aria-live="polite">
+          <div class="case-card__heading">
+            <span id="caseCategory" class="category-badge"></span>
+            <span id="caseNumber" class="case-number"></span>
+          </div>
+          <img id="caseImage" class="case-image" src="" alt="" />
+          <div class="case-copy">
+            <p id="caseApplicant" class="applicant"></p>
+            <h3 id="caseTitle"></h3>
+            <p id="caseBody" class="case-body"></p>
+          </div>
+          <div id="options" class="options" aria-label="決裁を選択"></div>
+          <div id="resultPanel" class="result-panel" role="status" hidden>
+            <img class="result-stamp" src="assets/stamp.png" alt="決裁" />
+            <div>
+              <p class="result-label" data-i18n="decisionResult">決裁結果</p>
+              <p id="resultText"></p>
+              <div id="resultChanges" class="result-changes"></div>
+            </div>
+            <button id="nextButton" class="primary-button primary-button--compact" type="button">
+              <span data-i18n="nextCase">次の案件へ</span><span aria-hidden="true">→</span>
+            </button>
+          </div>
+        </article>
+      </section>
+
+      <section id="final" class="final" aria-labelledby="finalTitle" hidden>
+        <p class="eyebrow" data-i18n="trialComplete">体験勤務終了</p>
+        <div class="rank-medal" aria-label="評価ランク"><span id="rankLetter">B</span></div>
+        <h2 id="finalTitle" data-i18n="finalTitle">あなたの仮採用評価</h2>
+        <p id="finalMessage" class="final__message"></p>
+        <p class="final__pitch" data-i18n="finalPitch">
+          本編では200件以上の案件、10日間の勤務、複数の結末があなたを待っています。
+        </p>
+        <a
+          class="app-store-button"
+          href="https://apps.apple.com/app/id6786535327"
+          target="_blank"
+          rel="noopener noreferrer"
+          data-i18n="appStore"
+        >App Storeで続きを遊ぶ</a>
+        <button id="restartButton" class="text-button" type="button" data-i18n="restart">もう一度体験する</button>
+      </section>
+    </main>
+
+    <footer>
+      <p data-i18n="footerText">異世界役所 無料体験版</p>
+      <details>
+        <summary data-i18n="privacyTitle">プライバシーと運営について</summary>
+        <p data-i18n="privacyBody">
+          このページは登録・課金・広告・アクセス解析を使用せず、ゲームの選択内容も送信しません。配信元のGitHubは、安全な配信のためアクセス元IPアドレスを記録する場合があります。お問い合わせはiOSアプリ内のフォームから受け付けています。
+        </p>
+      </details>
+      <p class="copyright">© 2026 Kotaro Shimmoto</p>
+    </footer>
+
+    <audio id="stampSound" src="assets/stamp.mp3" preload="none"></audio>
+    <script src="app.js" defer></script>
+  </body>
+</html>
