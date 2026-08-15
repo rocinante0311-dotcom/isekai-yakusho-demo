@@ -295,6 +295,7 @@ const elements = {
   restartButton: document.querySelector("#restartButton"),
   progressLabel: document.querySelector("#progressLabel"),
   progressBar: document.querySelector("#progressBar"),
+  caseCard: document.querySelector("#caseCard"),
   caseCategory: document.querySelector("#caseCategory"),
   caseNumber: document.querySelector("#caseNumber"),
   caseImage: document.querySelector("#caseImage"),
