@@ -345,6 +345,63 @@ h1 {
   box-shadow: var(--shadow), inset 0 0 0 4px rgba(255, 255, 255, 0.22);
 }
 
+.case-card--leaving {
+  pointer-events: none;
+  animation: caseTurnOut 260ms ease-in both;
+}
+
+.case-card--entering {
+  animation: caseTurnIn 360ms cubic-bezier(.18, .78, .28, 1) both;
+}
+
+.view--leaving {
+  pointer-events: none;
+  animation: viewOut 260ms ease-in both;
+}
+
+.view--entering {
+  animation: viewIn 360ms ease-out both;
+}
+
+@keyframes caseTurnOut {
+  to {
+    opacity: 0;
+    transform: translateX(-14px) rotate(-0.25deg);
+    filter: brightness(0.84);
+  }
+}
+
+@keyframes caseTurnIn {
+  from {
+    opacity: 0;
+    transform: translateX(24px) rotate(0.35deg);
+    filter: brightness(0.84);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0) rotate(0);
+    filter: brightness(1);
+  }
+}
+
+@keyframes viewOut {
+  to {
+    opacity: 0;
+    transform: translateY(-8px);
+  }
+}
+
+@keyframes viewIn {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
 .case-card::before,
 .case-card::after {
   content: "✦";

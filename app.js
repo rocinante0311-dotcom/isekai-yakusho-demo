@@ -280,6 +280,10 @@ let currentCase = 0;
 let stats = createInitialStats();
 let answered = false;
 let selectedOptionIndex = null;
+let transitioning = false;
+
+const CASE_TRANSITION_DELAY_MS = 260;
+const motionPreference = window.matchMedia("(prefers-reduced-motion: reduce)");
 
 const elements = {
   intro: document.querySelector("#intro"),
@@ -304,7 +308,24 @@ const elements = {
   rankLetter: document.querySelector("#rankLetter"),
   finalMessage: document.querySelector("#finalMessage"),
   stampSound: document.querySelector("#stampSound"),
+  pageSound: document.querySelector("#pageSound"),
 };
+
+function transitionDelay() {
+  return motionPreference.matches ? 0 : CASE_TRANSITION_DELAY_MS;
+}
+
+function playAudio(audio) {
+  audio.currentTime = 0;
+  void audio.play().catch(() => {});
+}
+
+function animateIn(element, className) {
+  element.classList.remove(className);
+  void element.offsetWidth;
+  element.classList.add(className);
+  element.addEventListener("animationend", () => element.classList.remove(className), { once: true });
+}
 
 function createInitialStats() {
   return {
@@ -418,8 +439,7 @@ function displayResult(option, playSound) {
   elements.resultPanel.hidden = false;
 
   if (playSound) {
-    elements.stampSound.currentTime = 0;
-    void elements.stampSound.play().catch(() => {});
+    playAudio(elements.stampSound);
     elements.resultPanel.scrollIntoView({ behavior: "smooth", block: "nearest" });
     elements.nextButton.focus({ preventScroll: true });
   }
@@ -440,29 +460,54 @@ function renderFinal() {
 }
 
 function startDemo() {
-  currentCase = 0;
-  stats = createInitialStats();
-  elements.intro.hidden = true;
-  elements.final.hidden = true;
-  elements.demo.hidden = false;
-  renderStats();
-  renderCase();
-  elements.demo.scrollIntoView({ behavior: "smooth", block: "start" });
-  document.querySelector("#demoTitle").focus?.();
+  if (transitioning) return;
+  transitioning = true;
+  const previousView = elements.intro.hidden ? elements.final : elements.intro;
+  previousView.classList.add("view--leaving");
+  playAudio(elements.pageSound);
+
+  window.setTimeout(() => {
+    previousView.classList.remove("view--leaving");
+    currentCase = 0;
+    stats = createInitialStats();
+    elements.intro.hidden = true;
+    elements.final.hidden = true;
+    elements.demo.hidden = false;
+    renderStats();
+    renderCase();
+    elements.nextButton.disabled = false;
+    animateIn(elements.caseCard, "case-card--entering");
+    elements.demo.scrollIntoView({ behavior: "smooth", block: "start" });
+    document.querySelector("#demoTitle").focus?.();
+    transitioning = false;
+  }, transitionDelay());
 }
 
 function next() {
-  if (!answered) return;
-  if (currentCase < cases.length - 1) {
-    currentCase += 1;
-    renderCase();
-    document.querySelector("#caseCard").scrollIntoView({ behavior: "smooth", block: "start" });
-    return;
-  }
-  elements.demo.hidden = true;
-  elements.final.hidden = false;
-  renderFinal();
-  elements.final.scrollIntoView({ behavior: "smooth", block: "start" });
+  if (!answered || transitioning) return;
+  transitioning = true;
+  elements.nextButton.disabled = true;
+  elements.caseCard.classList.add("case-card--leaving");
+  playAudio(elements.pageSound);
+
+  window.setTimeout(() => {
+    elements.caseCard.classList.remove("case-card--leaving");
+    if (currentCase < cases.length - 1) {
+      currentCase += 1;
+      renderCase();
+      elements.nextButton.disabled = false;
+      animateIn(elements.caseCard, "case-card--entering");
+      document.querySelector("#caseCard").scrollIntoView({ behavior: "smooth", block: "start" });
+      transitioning = false;
+      return;
+    }
+    elements.demo.hidden = true;
+    elements.final.hidden = false;
+    renderFinal();
+    animateIn(elements.final, "view--entering");
+    elements.final.scrollIntoView({ behavior: "smooth", block: "start" });
+    transitioning = false;
+  }, transitionDelay());
 }
 
 elements.languageButton.addEventListener("click", () => {
